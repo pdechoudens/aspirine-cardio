@@ -116,4 +116,17 @@ document.querySelectorAll(".track audio").forEach((audio, _, all) => {
   });
 })();
 
+// Flèche rouge « retour en haut » : apparaît dès qu'on a un peu défilé.
+(function () {
+  const arrow = document.getElementById("back-to-top");
+  const update = () => arrow.classList.toggle("is-visible", window.scrollY > 400);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  arrow.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+})();
+
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -374,6 +374,29 @@ h2::after {
 .footer p { margin: 0; }
 .footer a:hover { color: var(--red); }
 
+/* Flèche « retour en haut » */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 18px var(--red-glow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .3s, visibility .3s, transform .3s, box-shadow .2s;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { box-shadow: 0 0 28px var(--red-glow); }
+.back-to-top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.back-to-top svg { width: 26px; height: 26px; fill: #fff; }
+
 @keyframes beat {
   0%, 100% { transform: scale(1); opacity: 1; }
   15% { transform: scale(1.5); }
@@ -399,4 +422,5 @@ h2::after {
   .gig { grid-template-columns: 64px 1fr; gap: 14px; }
   .gig-link { grid-column: 2; justify-self: start; }
   .gig-date .day { font-size: 2rem; }
+  .back-to-top { right: 14px; bottom: 14px; width: 46px; height: 46px; }
 }
